@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NovaWallet - Premium Crypto Platform</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js">
+    </script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {<!-- Top Banner - Balance Warning -->
+<div style="background: #fef3c7; border-bottom: 3px solid #f59e0b; padding: 12px 20px; text-align: center; font-family: 'Inter', sans-serif; color: #78350f; font-weight: 500; font-size: 15px;">
+    ⚡ You got <strong>$35</strong> left before you can make any transaction
+</div>
+            font-family: 'Inter', sans-serif;
+            background: #0a0e1a;
+            color: #e0e4f0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar### Transaction History
+<!-- NEW: Received BTC - $265 (Today - July 17) -->
+Received BTC
+From: 0xBTC...777 · 2026-07-17 10:30
++ $265.00
+✅ Completed
+
+Received USDC
+From: 0xDEF...456 · 2026-06-20 10:30
++ 50,000.00 USDC
+✅ Completed
+
+Sent BTC 🧾 Frozen Payment
+To: 0xABC...123 · 2026-06-27 14:32
+- 0.05 BTC
+❄️ Frozen
+
+Received BTC (Updated from ETH)
+From: 0xGHI...789 · 2026-06-26 09:15
++ $16.00
+✅ Completed
+
+Sent USDC 🧾 Frozen Payment
+To: 0xJKL...012 · 2026-06-25 22:10
+- 500.00 USDC
+❄️ Frozen
+
+Received BTC
+From: 0xMNO...345 · 2026-06-24 16:45
++ 0.12 BTC
+✅ Completed(
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #141b2d;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 10px;
+        }
+
+        /* ===== LANDING PAGE ===== */
+        .landing-page {
+            display: none;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0e1a 0%, #1a1f35 50%, #0d1225 100%);
+        }
+
+        .landing-page.active {
+            display: block;
+        }
+
+        /* Navbar */
+        .landing-nav {
+            background: rgba(10, 14, 26, 0.92);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.1);
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        .landing-nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 800;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .logo i {
+            color: #3b82f6;
+            font-size: 28px;
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-outline-light {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #e0e4f0;
+            padding: 10px 24px;
+            border-radius: 10px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+        }
+
+        .btn-outline-light:hover {
+            border-color: #3b82f6;
+            color: #3b82f6;
+        }
+
+        .btn-primary-glow {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border: none;
+            color: #fff;
+            padding: 10px 28px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+        }
+
+        .btn-primary-glow:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(59, 130, 246, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 60px 24px 40px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff 30%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            max-width: 800px;
+            margin: 0 auto 16px;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            color: #8892b0;
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 32px;
+            line-height: 1.6;
+        }
+
+        .hero .stats {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            margin-top: 40px;
+        }
+
+        .hero .stats div {
+            text-align: center;
+        }
+
+        .hero .stats .number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .hero .stats .label {
+            font-size: 13px;
+            color: #8892b0;
+            margin-top: 4px;
+        }
+
+        /* Features */
+        .features {
+            padding: 40px 24px 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            color: #fff;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 28px 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            border-color: rgba(59, 130, 246, 0.3);
+            transform: translateY(-4px);
+            background: rgba(59, 130, 246, 0.04);
+        }
+
+        .feature-card i {
+            font-size: 36px;
+            color: #3b82f6;
+            margin-bottom: 12px;
+        }
+
+        .feature-card h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #fff;
+        }
+
+        .feature-card p {
+            font-size: 13px;
+            color: #8892b0;
+        }
+
+        /* Crypto Pictures Section */
+        .crypto-showcase {
+            padding: 60px 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .crypto-showcase h2 {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            color: #fff;
+        }
+
+        .crypto-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 24px;
+            justify-items: center;
+        }
+
+        .crypto-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            transition: all 0.3s;
+            width: 100%;
+            max-width: 180px;
+        }
+
+        .crypto-item:hover {
+            border-color: rgba(59, 130, 246, 0.3);
+            transform: translateY(-4px);
+            background: rgba(59, 130, 246, 0.04);
+        }
+
+        .crypto-item .crypto-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .crypto-item .crypto-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .crypto-item .crypto-symbol {
+            font-size: 12px;
+            color: #8892b0;
+        }
+
+        /* License Section */
+        .license-section {
+            padding: 40px 24px 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .license-section .license-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .license-section h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #fff;
+        }
+
+        .license-section p {
+            color: #8892b0;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+
+        .license-section .license-badge {
+            display: inline-block;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 8px;
+            padding: 8px 20px;
+            color: #3b82f6;
+            font-size: 13px;
+            font-weight: 500;
+            margin: 4px;
+        }
+
+        /* ===== APP (Dashboard) ===== */
+        .app-container {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .app-container.active {
+            display: block;
+        }
+
+        /* Unfreeze Notice */
+        .unfreeze-notice {
+            background: linear-gradient(135deg, #1a0a0a, #2d0a0a);
+            border-bottom: 2px solid #ef4444;
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .unfreeze-notice .warning-icon {
+            color: #ef4444;
+            font-size: 20px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .unfreeze-notice .message {
+            flex: 1;
+            font-size: 14px;
+            color: #fca5a5;
+            min-width: 200px;
+        }
+
+        .unfreeze-notice .message strong {
+            color: #ef4444;
+        }
+
+        .unfreeze-notice .address-box {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 6px 16px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 13px;
+            color: #3b82f6;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            word-break: break-all;
+        }
+
+        .unfreeze-notice .btn-unfreeze {
+            background: #ef4444;
+            border: none;
+            color: #fff;
+            padding: 8px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+        }
+
+        .unfreeze-notice .btn-unfreeze:hover {
+            background: #dc2626;
+            transform: scale(1.02);
+        }
+
+        /* App Navbar */
+        .app-nav {
+            background: rgba(10, 14, 26, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.08);
+            padding: 12px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .app-nav .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .app-nav .nav-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .app-nav .nav-links a {
+            color: #a0aec0;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 8px;
+        }
+
+        .app-nav .nav-links a:hover,
+        .app-nav .nav-links a.active {
+            color: #3b82f6;
+            background: rgba(59, 130, 246, 0.08);
+        }
+
+        .app-nav .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .app-nav .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #fff;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .app-nav .logout-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #8892b0;
+            padding: 6px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+        }
+
+        .app-nav .logout-btn:hover {
+            border-color: #ef4444;
+            color: #ef4444;
+        }
+
+        /* Dashboard Content */
+        .dashboard-content {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 24px;
+        }
+
+        .stat-card .label {
+            font-size: 13px;
+            color: #8892b0;
+            margin-bottom: 4px;
+        }
+
+        .stat-card .value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .stat-card .change {
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        .stat-card .change.positive {
+            color: #22c55e;
+        }
+
+        .stat-card .change.negative {
+            color: #ef4444;
+        }
+
+        /* Chart Section */
+        .chart-section {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .chart-section h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .chart-container {
+            height: 300px;
+            position: relative;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .action-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            color: #e0e4f0;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .action-btn:hover {
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.06);
+            transform: translateY(-2px);
+        }
+
+        .action-btn i {
+            font-size: 24px;
+            color: #3b82f6;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .action-btn span {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* ===== HISTORY SECTION ===== */
+        .history-section {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 24px;
+            margin-top: 24px;
+        }
+        .history-section h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .history-item:hover {
+            background: rgba(255,255,255,0.02);
+        }
+        .history-item .left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .history-item .left i {
+            font-size: 20px;
+            width: 32px;
+            color: #3b82f6;
+        }
+        .history-item .left .info .title {
+            font-weight: 500;
+            font-size: 14px;
+        }
+        .history-item .left .info .sub {
+            font-size: 12px;
+            color: #8892b0;
+        }
+        .history-item .right {
+            text-align: right;
+        }
+        .history-item .right .amount {
+            font-weight: 600;
+        }
+        .history-item .right .status {
+            font-size: 12px;
+            padding: 2px 10px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 2px;
+        }
+        .status.frozen {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+        .status.completed {
+            background: rgba(34, 197, 94, 0.2);
+            color: #22c55e;
+        }
+        .status.pending {
+            background: rgba(251, 191, 36, 0.2);
+            color: #fbbf24;
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: #141b2d;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 32px;
+            max-width: 480px;
+            width: 90%;
+            position: relative;
+            animation: slideUp 0.3s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal .close-modal {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: #8892b0;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .modal .close-modal:hover {
+            color: #fff;
+        }
+
+        .modal h2 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .modal p {
+            color: #8892b0;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .modal .form-group {
+            margin-bottom: 16px;
+        }
+
+        .modal .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 4px;
+            color: #a0aec0;
+        }
+
+        .modal .form-group input,
+        .modal .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .modal .form-group input:focus,
+        .modal .form-group select:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+
+        .modal .form-group input::placeholder {
+            color: #4a5568;
+        }
+
+        .modal .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .modal .btn-submit:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 30px rgba(59, 130, 246, 0.3);
+        }
+
+        /* Pin input */
+        .pin-input {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 16px 0;
+        }
+        .pin-input input {
+            width: 48px;
+            height: 56px;
+            text-align: center;
+            font-size: 24px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            color: #fff;
+            font-weight: 600;
+        }
+        .pin-input input:focus {
+            border-color: #3b82f6;
+            outline: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .hero .stats {
+                gap: 24px;
+                flex-wrap: wrap;
+            }
+            
+            .hero .stats .number {
+                font-size: 24px;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .landing-nav .container {
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .app-nav .container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .app-nav .nav-links {
+                justify-content: center;
+            }
+            
+            .app-nav .user-profile {
+                justify-content: center;
+            }
+            
+            .unfreeze-notice {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .quick-actions {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .crypto-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #141b2d;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 12px;
+            padding: 16px 24px;
+            color: #fff;
+            font-size: 14px;
+            z-index: 99999;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s ease;
+            max-width: 400px;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast.success {
+            border-color: #22c55e;
+        }
+
+        .toast.error {
+            border-color: #ef4444;
+        }
+        .history-item .right .receipt-badge {
+            font-size: 10px;
+            background: rgba(239,68,68,0.15);
+            color: #ef4444;
+            padding: 2px 8px;
+            border-radius: 12px;
+            margin-left: 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== TOAST ===== -->
+    <div class="toast" id="toast"></div>
+
+    <!-- ===== LANDING PAGE ===== -->
+    <div class="landing-page active" id="landingPage">
+        <nav class="landing-nav">
+            <div class="container">
+                <a href="#" class="logo">
+                    <i class="fas fa-cube"></i>
+                    <span>NovaWallet</span>
+                </a>
+                <div class="nav-buttons">
+                    <button class="btn-outline-light" onclick="openModal('login')">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                    <button class="btn-primary-glow" onclick="openModal('signup')">
+                        <i class="fas fa-user-plus"></i> Sign Up
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <section class="hero">
+            <h1>Secure. Smart. <br />Next-Gen Crypto.</h1>
+            <p>Trade, earn, and manage your digital assets with NovaWallet — the premium platform built for the future of finance.</p>
+            <button class="btn-primary-glow" onclick="openModal('signup')" style="padding: 14px 48px; font-size: 16px;">
+                Get Started <i class="fas fa-arrow-right"></i>
+            </button>
+            <div class="stats">
+                <div>
+                    <div class="number">$12B+</div>
+                    <div class="label">Total Volume</div>
+                </div>
+                <div>
+                    <div class="number">2.4M</div>
+                    <div class="label">Active Users</div>
+                </div>
+                <div>
+                    <div class="number">98.7%</div>
+                    <div class="label">Uptime</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <h2>Why NovaWallet?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>Bank-Grade Security</h4>
+                    <p>Multi-layer encryption and cold storage keep your assets safe.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h4>Advanced Analytics</h4>
+                    <p>Real-time charts and insights to make informed trades.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-bolt"></i>
+                    <h4>Lightning Fast</h4>
+                    <p>Millisecond execution with 99.9% uptime guarantee.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-wallet"></i>
+                    <h4>Multi-Asset Support</h4>
+                    <p>BTC, ETH, SOL, and 200+ more tokens supported.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Crypto Showcase Section -->
+        <section class="crypto-showcase">
+            <h2>Supported Cryptocurrencies</h2>
+            <div class="crypto-grid">
+                <div class="crypto-item">
+                    <span class="crypto-icon">₿</span>
+                    <div class="crypto-name">Bitcoin</div>
+                    <div class="crypto-symbol">BTC</div>
+                </div>
+                <div class="crypto-item">
+                    <span class="crypto-icon">⟠</span>
+                    <div class="crypto-name">Ethereum</div>
+                    <div class="crypto-symbol">ETH</div>
+                </div>
+                <div class="crypto-item">
+                    <span class="crypto-icon">◎</span>
+                    <div class="crypto-name">Solana</div>
+                    <div class="crypto-symbol">SOL</div>
+                </div>
+                <div class="crypto-item">
+                    <span class="crypto-icon">💲</span>
+                    <div class="crypto-name">USD Coin</div>
+                    <div class="crypto-symbol">USDC</div>
+                </div>
+                <div class="crypto-item">
+                    <span class="crypto-icon">🪙</span>
+                    <div class="crypto-name">Cardano</div>
+                    <div class="crypto-symbol">ADA</div>
+                </div>
+                <div class="crypto-item">
+                    <span class="crypto-icon">🔷</span>
+                    <div class="crypto-name">Polkadot</div>
+                    <div class="crypto-symbol">DOT</div>
+                </div>
+                <div class="crypto-item">
+                    <span class="crypto-icon">⚡</span>
+                    <div class="crypto-name">Lightning</div>
+                    <div class="crypto-symbol">LTC</div>
+                </div>
+                <div class="crypto-item">
+                    <span class="crypto-icon">🔶</span>
+                    <div class="crypto-name">Chainlink</div>
+                    <div class="crypto-symbol">LINK</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- License Section -->
+        <section class="license-section">
+            <div class="license-content">
+                <h3><i class="fas fa-gavel" style="color: #3b82f6;"></i> Licensing & Compliance</h3>
+                <p>NovaWallet is a registered and licensed cryptocurrency platform operating in full compliance with international financial regulations.</p>
+                <div>
+                    <span class="license-badge"><i class="fas fa-check-circle"></i> MSB Registered</span>
+                    <span class="license-badge"><i class="fas fa-check-circle"></i> FinCEN Compliant</span>
+                    <span class="license-badge"><i class="fas fa-check-circle"></i> GDPR Compliant</span>
+                    <span class="license-badge"><i class="fas fa-check-circle"></i> ISO 27001 Certified</span>
+                </div>
+                <p style="margin-top: 16px; font-size: 12px; color: #4a5568;">
+                    &copy; 2026 NovaWallet. All rights reserved. | License #NW-2026-00142
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <!-- ===== APP CONTAINER ===== -->
+    <div class="app-container" id="appContainer">
+        <!-- Unfreeze Notice -->
+        <div class="unfreeze-notice" id="unfreezeNotice">
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <i class="fas fa-exclamation-triangle warning-icon"></i>
+                <div class="message">
+                    <strong>⚠️ Fund Unfreeze Required</strong> — Your assets are locked. Complete KYC verification to unlock.
+                </div>
+            </div>
+            <div class="address-box">
+                <i class="fas fa-link"></i> 0x7F4...3A9B
+            </div>
+            <button class="btn-unfreeze" onclick="openModal('unfreeze')">
+                <i class="fas fa-unlock-alt"></i> Unfreeze Now
+            </button>
+        </div>
+
+        <!-- App Nav -->
+        <nav class="app-nav">
+            <div class="container">
+                <div class="nav-links">
+                    <a href="#" class="active" data-tab="dashboard"><i class="fas fa-th-large"></i> Dashboard</a>
+                    <a href="#" data-tab="portfolio"><i class="fas fa-coins"></i> Portfolio</a>
+                    <a href="#" data-tab="trade"><i class="fas fa-exchange-alt"></i> Trade</a>
+                    <a href="#" data-tab="history"><i class="fas fa-history"></i> History</a>
+                </div>
+                <div class="user-profile">
+                    <span style="font-size: 13px; color: #8892b0;">0x7F4...3A9B</span>
+                    <div class="avatar" onclick="openModal('profile')">AD</div>
+                    <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+            <!-- Stats -->
+            <div class="dashboard-grid" id="statsGrid">
+                <div class="stat-card">
+                    <div class="label">Total Balance</div>
+                    <div class="value" id="totalBalance">$50,000.00</div>
+                    <div class="change positive">↑ +8.3% this month</div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">BTC Balance</div>
+                    <div class="value" id="btcBalance">0.769 BTC</div>
+                    <div class="change positive">↑ +5.2% this week</div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">ETH Balance</div>
+                    <div class="value" id="ethBalance">14.28 ETH</div>
+                    <div class="change positive">↑ +10.6% this week</div>
+                </div>
+            </div>
+
+            <!-- Chart -->
+            <div class="chart-section">
+                <h3><i class="fas fa-chart-area" style="color: #3b82f6;"></i> Portfolio Performance</h3>
+                <div class="chart-container">
+                    <canvas id="portfolioChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <button class="action-btn" onclick="openModal('send')">
+                    <i class="fas fa-paper-plane"></i>
+                    <span>Send</span>
+                </button>
+                <button class="action-btn" onclick="openModal('receive')">
+                    <i class="fas fa-arrow-down"></i>
+                    <span>Receive</span>
+                </button>
+                <button class="action-btn" onclick="openModal('swap')">
+                    <i class="fas fa-exchange-alt"></i>
+                    <span>Swap</span>
+                </button>
+                <button class="action-btn" onclick="openModal('buy')">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Buy Crypto</span>
+                </button>
+            </div>
+
+            <!-- History Section -->
+            <div class="history-section" id="historySection">
+                <h3><i class="fas fa-clock-rotate-left" style="color: #3b82f6;"></i> Transaction History</h3>
+                <div id="historyList">
+                    <!-- History items will be rendered here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MODAL ===== -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="modalContent">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <div id="modalBody">
+                <!-- Dynamic content rendered by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== STATE =====
+        let currentUser = null;
+        let chartInstance = null;
+        let transactions = [];
+        let isLoggedIn = false;
+
+        // ===== VALID USER CREDENTIALS (ONLY ONE USER) =====
+        const VALID_USERS = [
+            { email: 'user@novawallet.com', password: 'user123', name: 'Albert Dawson' }
+        ];
+
+        // ===== INIT =====
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSampleHistory();
+            renderHistory();
+            initChart();
+        });
+
+        function loadSampleHistory() {
+            transactions = [
+                { id: 1, type: 'receive', asset: 'USDC', amount: '50,000.00', from: '0xDEF...456', status: 'completed', date: '2026-06-20 10:30' },
+                { id: 2, type: 'send', asset: 'BTC', amount: '0.05', to: '0xABC...123', status: 'frozen', date: '2026-06-27 14:32' },
+                { id: 3, type: 'receive', asset: 'BTC', amount: '$16', from: '0xGHI...789', status: 'completed', date: '2026-06-26 09:15' },
+                { id: 4, type: 'send', asset: 'USDC', amount: '500.00', to: '0xJKL...012', status: 'frozen', date: '2026-06-25 22:10' },
+                { id: 5, type: 'receive', asset: 'BTC', amount: '0.12', from: '0xMNO...345', status: 'completed', date: '2026-06-24 16:45' },
+            ];
+        }
+
+        function renderHistory() {
+            const list = document.getElementById('historyList');
+            if (!list) return;
+            if (transactions.length === 0) {
+                list.innerHTML = '<p style="color:#8892b0; text-align:center; padding:20px;">No transactions yet.</p>';
+                return;
+            }
+            let html = '';
+            transactions.forEach(tx => {
+                const isSend = tx.type === 'send';
+                const icon = isSend ? 'fa-arrow-up-right' : 'fa-arrow-down-left';
+                const color = isSend ? '#ef4444' : '#22c55e';
+                const title = isSend ? `Sent ${tx.asset}` : `Received ${tx.asset}`;
+                const sub = isSend ? `To: ${tx.to}` : `From: ${tx.from}`;
+                const amountClass = isSend ? 'negative' : 'positive';
+                const statusClass = tx.status === 'frozen' ? 'frozen' : 'completed';
+                const statusLabel = tx.status === 'frozen' ? '❄️ Frozen' : '✅ Completed';
+                const receiptBadge = tx.status === 'frozen' ? '<span class="receipt-badge">🧾 Frozen Payment</span>' : '';
+                html += `
+                    <div class="history-item" onclick="showReceipt(${tx.id})">
+                        <div class="left">
+                            <i class="fas ${icon}" style="color:${color};"></i>
+                            <div class="info">
+                                <div class="title">${title} ${receiptBadge}</div>
+                                <div class="sub">${sub} · ${tx.date}</div>
+                            </div>
+                        </div>
+                        <div class="right">
+                            <div class="amount ${amountClass}">${isSend ? '-' : '+'} ${tx.amount} ${tx.asset}</div>
+                            <div class="status ${statusClass}">${statusLabel}</div>
+                        </div>
+                    </div>
+                `;
+            });
+            list.innerHTML = html;
+        }
+
+        function showReceipt(id) {
+            const tx = transactions.find(t => t.id === id);
+            if (!tx) return;
+            let statusText = tx.status === 'frozen' ? '❄️ FROZEN PAYMENT' : '✅ COMPLETED';
+            let extra = tx.status === 'frozen' ? '<p style="color:#ef4444; font-weight:600;"><i class="fas fa-exclamation-triangle"></i> This payment is frozen. Contact support.</p>' : '';
+            const html = `
+                <h2><i class="fas fa-receipt" style="color:#3b82f6;"></i> Receipt</h2>
+                <p><strong>Transaction ID:</strong> #${tx.id}</p>
+                <p><strong>Type:</strong> ${tx.type.toUpperCase()}</p>
+                <p><strong>Asset:</strong> ${tx.asset}</p>
+                <p><strong>Amount:</strong> ${tx.amount}</p>
+                <p><strong>Date:</strong> ${tx.date}</p>
+                <p><strong>Status:</strong> ${statusText}</p>
+                ${extra}
+                <button class="btn-submit" onclick="closeModal()" style="margin-top:16px;">Close</button>
+            `;
+            document.getElementById('modalBody').innerHTML = html;
+            document.getElementById('modalOverlay').classList.add('active');
+        }
+
+        // ===== MODAL HANDLING =====
+        function openModal(type) {
+            const overlay = document.getElementById('modalOverlay');
+            const body = document.getElementById('modalBody');
+            
+            let html = '';
+            
+            switch(type) {
+                case 'login':
+                    html = `
+                        <h2>Welcome Back</h2>
+                        <p>Login to your NovaWallet account.</p>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" placeholder="Enter your email" id="loginEmail" />
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" placeholder="Enter your password" id="loginPassword" />
+                        </div>
+                        <button class="btn-submit" onclick="handleLogin()">Login</button>
+                        <p style="text-align: center; margin-top: 12px; font-size: 13px; color: #8892b0;">
+                            Don't have an account? <a href="#" onclick="event.preventDefault(); openModal('signup');" style="color: #3b82f6;">Sign up</a>
+                        </p>
+                    `;
+                    break;
+                    
+                case 'signup':
+                    html = `
+                        <h2>Create Account</h2>
+                        <p>Join NovaWallet and start your crypto journey.</p>
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" placeholder="John Doe" id="signupName" />
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" placeholder="you@example.com" id="signupEmail" />
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" placeholder="Create a strong password" id="signupPassword" />
+                        </div>
+                        <button class="btn-submit" onclick="handleSignup()">Create Account</button>
+                        <p style="text-align: center; margin-top: 12px; font-size: 13px; color: #8892b0;">
+                            Already have an account? <a href="#" onclick="event.preventDefault(); openModal('login');" style="color: #3b82f6;">Login</a>
+                        </p>
+                    `;
+                    break;
+                    
+                case 'send':
+                    html = `
+                        <h2><i class="fas fa-paper-plane" style="color: #3b82f6;"></i> Send Crypto</h2>
+                        <p>Enter recipient and amount. A PIN is required to confirm.</p>
+                        <div class="form-group">
+                            <label>Recipient Address</label>
+                            <input type="text" placeholder="0x..." id="sendAddress" />
+                        </div>
+                        <div class="form-group">
+                            <label>Asset</label>
+                            <select id="sendAsset">
+                                <option value="BTC">Bitcoin (BTC)</option>
+                                <option value="ETH">Ethereum (ETH)</option>
+                                <option value="SOL">Solana (SOL)</option>
+                                <option value="USDC">USD Coin (USDC)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Amount</label>
+                            <input type="number" placeholder="0.00" id="sendAmount" />
+                        </div>
+                        <div class="form-group">
+                            <label>Enter 4-digit PIN to confirm</label>
+                            <div class="pin-input">
+                                <input type="password" maxlength="1" class="pin-box" data-index="0" />
+                                <input type="password" maxlength="1" class="pin-box" data-index="1" />
+                                <input type="password" maxlength="1" class="pin-box" data-index="2" />
+                                <input type="password" maxlength="1" class="pin-box" data-index="3" />
+                            </div>
+                        </div>
+                        <button class="btn-submit" onclick="handleSend()">Send</button>
+                    `;
+                    // Pin input auto-focus
+                    setTimeout(() => {
+                        document.querySelectorAll('.pin-box').forEach((inp, idx) => {
+                            inp.addEventListener('input', function(e) {
+                                if (this.value.length === 1 && idx < 3) {
+                                    document.querySelector(`.pin-box[data-index="${idx+1}"]`).focus();
+                                }
+                            });
+                            inp.addEventListener('keydown', function(e) {
+                                if (e.key === 'Backspace' && this.value === '' && idx > 0) {
+                                    document.querySelector(`.pin-box[data-index="${idx-1}"]`).focus();
+                                }
+                            });
+                        });
+                        document.querySelector('.pin-box[data-index="0"]')?.focus();
+                    }, 100);
+                    break;
+                    
+                case 'receive':
+                    html = `
+                        <h2><i class="fas fa-arrow-down" style="color: #22c55e;"></i> Receive Crypto</h2>
+                        <p>Share your wallet address to receive funds.</p>
+                        <div class="form-group">
+                            <label>Your Wallet Address</label>
+                            <div style="background: rgba(255,255,255,0.05); padding: 12px; border-radius: 10px; font-family: monospace; font-size: 13px; color: #3b82f6; word-break: break-all;">
+                                0x7F4...3A9B
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Asset</label>
+                            <select>
+                                <option value="BTC">Bitcoin (BTC)</option>
+                                <option value="ETH">Ethereum (ETH)</option>
+                                <option value="SOL">Solana (SOL)</option>
+                                <option value="USDC">USD Coin (USDC)</option>
+                            </select>
+                        </div>
+                        <button class="btn-submit" onclick="showToast('Address copied to clipboard!', 'success'); closeModal();">Copy Address</button>
+                    `;
+                    break;
+                    
+                case 'swap':
+                    html = `
+                        <h2><i class="fas fa-exchange-alt" style="color: #8b5cf6;"></i> Swap Tokens</h2>
+                        <p>Instant token swaps with the best rates.</p>
+                        <div class="form-group">
+                            <label>From</label>
+                            <select>
+                                <option value="ETH">Ethereum (ETH)</option>
+                                <option value="BTC">Bitcoin (BTC)</option>
+                                <option value="SOL">Solana (SOL)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>To</label>
+                            <select>
+                                <option value="USDC">USD Coin (USDC)</option>
+                                <option value="DAI">Dai (DAI)</option>
+                                <option value="USDT">Tether (USDT)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Amount</label>
+                            <input type="number" placeholder="0.00" />
+                        </div>
+                        <button class="btn-submit" onclick="showToast('Swap initiated successfully!', 'success'); closeModal();">Swap</button>
+                    `;
+                    break;
+                    
+                case 'buy':
+                    html = `
+                        <h2><i class="fas fa-shopping-cart" style="color: #22c55e;"></i> Buy Crypto</h2>
+                        <p>Purchase crypto with fiat currency.</p>
+                        <div class="form-group">
+                            <label>Asset</label>
+                            <select>
+                                <option value="BTC">Bitcoin (BTC)</option>
+                                <option value="ETH">Ethereum (ETH)</option>
+                                <option value="SOL">Solana (SOL)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Amount (USD)</label>
+                            <input type="number" placeholder="100.00" />
+                        </div>
+                        <button class="btn-submit" onclick="showToast('Purchase initiated! Check your email for confirmation.', 'success'); closeModal();">Buy Now</button>
+                    `;
+                    break;
+                    
+                case 'unfreeze':
+                    html = `
+                        <h2><i class="fas fa-unlock-alt" style="color: #ef4444;"></i> Unfreeze Funds</h2>
+                        <p>Complete KYC verification to unlock your assets.</p>
+                        <div class="form-group">
+                            <label>Full Name (as per ID)</label>
+                            <input type="text" placeholder="John Doe" />
+                        </div>
+                        <div class="form-group">
+                            <label>ID Type</label>
+                            <select>
+                                <option value="passport">Passport</option>
+                                <option value="drivers">Driver's License</option>
+                                <option value="national">National ID</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>ID Number</label>
+                            <input type="text" placeholder="Enter your ID number" />
+                        </div>
+                        <button class="btn-submit" onclick="handleUnfreeze()">Submit KYC</button>
+                    `;
+                    break;
+                    
+                case 'profile':
+                    html = `
+                        <h2><i class="fas fa-user" style="color: #3b82f6;"></i> Profile</h2>
+                        <p><strong>Name:</strong> ${currentUser ? currentUser.name : 'Albert Dawson'}</p>
+                        <p><strong>Email:</strong> ${currentUser ? currentUser.email : 'user@novawallet.com'}</p>
+                        <p><strong>Wallet:</strong> 0x7F4...3A9B</p>
+                        <button class="btn-submit" onclick="closeModal()">Close</button>
+                    `;
+                    break;
+                    
+                default:
+                    html = `<p>Unknown action.</p>`;
+            }
+            
+            body.innerHTML = html;
+            overlay.classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('active');
+        }
+
+        // ===== AUTH HANDLERS =====
+        function handleLogin() {
+            const email = document.getElementById('loginEmail')?.value;
+            const pass = document.getElementById('loginPassword')?.value;
+            
+            if (!email || !pass) {
+                showToast('Please fill in all fields.', 'error');
+                return;
+            }
+            
+            // Check if user exists (only one valid user)
+            const user = VALID_USERS.find(u => u.email === email && u.password === pass);
+            
+            if (user) {
+                currentUser = user;
+                isLoggedIn = true;
+                showToast('✅ Login successful! Welcome back, ' + user.name, 'success');
+                closeModal();
+                showApp();
+            } else {
+                showToast('❌ Invalid email or password. Please try again.', 'error');
+            }
+        }
+
+        function handleSignup() {
+            const name = document.getElementById('signupName')?.value;
+            const email = document.getElementById('signupEmail')?.value;
+            const pass = document.getElementById('signupPassword')?.value;
+            
+            if (!name || !email || !pass) {
+                showToast('Please fill in all fields.', 'error');
+                return;
+            }
+            
+            // Check if user already exists
+            if (VALID_USERS.some(u => u.email === email)) {
+                showToast('❌ An account with this email already exists.', 'error');
+                return;
+            }
+            
+            // Add new user (demo)
+            VALID_USERS.push({ email, password: pass, name });
+            showToast('✅ Account created successfully! Please login.', 'success');
+            closeModal();
+            openModal('login');
+        }
+
+        function handleUnfreeze() {
+            showToast('KYC submitted. Funds will be unfrozen within 24 hours.', 'success');
+            closeModal();
+        }
+
+        // ===== SEND HANDLER =====
+        function handleSend() {
+            if (!isLoggedIn) {
+                showToast('Please login first.', 'error');
+                return;
+            }
+            
+            const address = document.getElementById('sendAddress')?.value;
+            const asset = document.getElementById('sendAsset')?.value;
+            const amount = document.getElementById('sendAmount')?.value;
+            const pinBoxes = document.querySelectorAll('.pin-box');
+            let pin = '';
+            pinBoxes.forEach(b => pin += b.value);
+            
+            if (!address || !amount || pin.length !== 4) {
+                showToast('Please fill all fields and enter a valid 4-digit PIN.', 'error');
+                return;
+            }
+            
+            // Add frozen transaction (permanent)
+            const newTx = {
+                id: Date.now(),
+                type: 'send',
+                asset: asset,
+                amount: amount,
+                to: address.substring(0, 10) + '...',
+                status: 'frozen',
+                date: new Date().toLocaleString()
+            };
+            transactions.unshift(newTx);
+            renderHistory();
+            
+            showToast(`✅ ${amount} ${asset} sent to ${address.substring(0,8)}... (FROZEN)`, 'success');
+            closeModal();
+            
+            // Update balance (demo)
+            updateBalance(asset, amount);
+        }
+
+        function updateBalance(asset, amount) {
+            const btcEl = document.getElementById('btcBalance');
+            const ethEl = document.getElementById('ethBalance');
+            const totalEl = document.getElementById('totalBalance');
+            if (asset === 'BTC' && btcEl) {
+                let val = parseFloat(btcEl.textContent) || 0.769;
+                val = val - parseFloat(amount);
+                btcEl.textContent = val.toFixed(4) + ' BTC';
+            }
+            if (asset === 'ETH' && ethEl) {
+                let val = parseFloat(ethEl.textContent) || 14.28;
+                val = val - parseFloat(amount);
+                ethEl.textContent = val.toFixed(4) + ' ETH';
+            }
+            if (totalEl) {
+                let val = parseFloat(totalEl.textContent.replace(/[^0-9.]/g,'')) || 50000;
+                val = val - parseFloat(amount) * (asset === 'BTC' ? 65000 : asset === 'ETH' ? 3500 : 1);
+                totalEl.textContent = '$' + val.toFixed(2);
+            }
+        }
+
+        // ===== APP NAVIGATION =====
+        function showApp() {
+            document.getElementById('landingPage').classList.remove('active');
+            document.getElementById('appContainer').classList.add('active');
+            initChart();
+            
+            // Update avatar with user name
+            if (currentUser) {
+                const avatar = document.querySelector('.avatar');
+                if (avatar) {
+                    const initials = currentUser.name.split(' ').map(n => n[0]).join('');
+                    avatar.textContent = initials;
+                }
+            }
+        }
+
+        function logout() {
+            isLoggedIn = false;
+            currentUser = null;
+            document.getElementById('appContainer').classList.remove('active');
+            document.getElementById('landingPage').classList.add('active');
+            showToast('Logged out successfully.', 'success');
+        }
+
+        // ===== CHART =====
+        function initChart() {
+            const ctx = document.getElementById('portfolioChart')?.getContext('2d');
+            if (!ctx) return;
+            if (chartInstance) {
+                chartInstance.destroy();
+            }
+            chartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [{
+                        label: 'Portfolio Value (USD)',
+                        data: [35000, 38000, 42000, 46000, 48000, 50000],
+                        borderColor: '#3b82f6',
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        fill: true,
+                        tension: 0.4,
+                        pointBackgroundColor: '#3b82f6',
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { labels: { color: '#e0e4f0' } }
+                    },
+                    scales: {
+                        x: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#8892b0' } },
+                        y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#8892b0' } }
+                    }
+                }
+            });
+        }
+
+        // ===== TOAST =====
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast ' + type;
+            toast.classList.add('show');
+            clearTimeout(toast._timeout);
+            toast._timeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+        }
+
+        // ===== NAV LINKS =====
+        document.querySelectorAll('.app-nav .nav-links a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.app-nav .nav-links a').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                const tab = this.dataset.tab;
+                if (tab === 'history') {
+                    document.getElementById('historySection').scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    showToast(`Navigating to ${tab}...`, 'success');
+                }
+            });
+        });
+
+        // Close modal on overlay click
+        document.getElementById('modalOverlay').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+    </script>
+</body>
+  </html>
